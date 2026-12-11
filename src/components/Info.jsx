@@ -94,6 +94,7 @@ const content = {
   privacy: {
     eyebrow: "YOUR INFORMATION, EXPLAINED",
     title: "Privacy on Commons.",
+    updated: "December 11, 2026",
     sections: [
       [
         "What we store.",
@@ -105,7 +106,7 @@ const content = {
       ],
       [
         "Cookies and external services.",
-        "Commons uses an essential HttpOnly session cookie. There are no advertising cookies, third-party analytics, or embedded trackers. External repository and website links take you to services with their own policies. Fonts and illustrations are served by this site. When account email is enabled, Brevo processes your email address and message contents for verification and password recovery. Queued account emails temporarily contain private links; their contents are cleared after provider acceptance, final failure, or expiry. We do not enroll you in marketing email. Repository verification reads a proof file through the linked Git provider’s public API.",
+        "Commons uses an essential HttpOnly session cookie. There are no advertising cookies or embedded trackers. On commons.subcult.tv, from December 18, 2026, self-hosted analytics run by SUBCULT records the pages you view, the links and buttons you click, which form fields you use (not what you type), page errors and loading speed, your approximate location, and your device and browser. It does not store your IP address or set cookies. Its records are not linked to your account, stay after you delete it, and are kept indefinitely. Commons does not respond to Do Not Track or similar signals. External repository and website links take you to services with their own policies. Fonts and illustrations are served by this site. When account email is enabled, Brevo processes your email address and message contents for verification and password recovery. Queued account emails temporarily contain private links; their contents are cleared after provider acceptance, final failure, or expiry. We do not enroll you in marketing email. Repository verification reads a proof file through the linked Git provider’s public API.",
       ],
       [
         "Retention and deletion.",
@@ -158,7 +159,7 @@ export function InfoPage({ page, navigate, site }) {
     <article className="info-page">
       <span className="eyebrow">{c.eyebrow}</span>
       <h1>{c.title}</h1>
-      <p className="info-date">Updated October 13, 2026</p>
+      <p className="info-date">Updated {c.updated ?? "October 13, 2026"}</p>
       {site?.operatorName && (
         <div className="operator-contact">
           <p>
