@@ -1,7 +1,7 @@
 # Automatic Commons production delivery
 
 Verified main pushes and manual main dispatches deploy the accepted application
-image to the existing NUC service. The native CI job retains formatting, API and
+image to the existing production server service. The native CI job retains formatting, API and
 database-tool tests, and rendered SEO checks. It also checks production dependency
 advisories and the actual image's health, rendered metadata, icons and uncached
 build marker. PRs run those checks without production credentials.
@@ -14,7 +14,7 @@ bytes, checks public health and compares the selected favicon after activation.
 
 ## Host configuration and credentials
 
-The existing single replica, `commons-app`, stays on NUC with `commons_data`, the
+The existing single replica, `commons-app`, stays on the production server with `commons_data`, the
 backups bind mount, network, ingress, runtime limits and unprivileged user.
 Registration is operator-owned under
 `/srv/apps/commons/deploy/profile.json`, with its qualified Compose baseline in
@@ -47,7 +47,7 @@ The hook performs these checks while the receiver holds the app deployment lock:
    integrity, foreign-key and private-permission checks. The live database and
    its WAL remain under the running application.
 3. Back up that snapshot and the native recovery/configuration sources into the
-   existing encrypted NUC Restic repository on Kvant. Read the snapshot back and
+   existing encrypted the production server's Restic repository on the development host. Read the snapshot back and
    require byte identity. The hook runs no retention or deletion commands.
 4. Use the candidate image's native restore tool to create a new database in a
    private qualification directory. Require SQLite integrity, identical schema,
