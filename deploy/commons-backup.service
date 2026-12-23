@@ -1,8 +1,9 @@
 [Unit]
-Description=Consistent Commons snapshot and encrypted Kvant backup
+Description=Consistent Commons snapshot and encrypted backup
 Requires=docker.service
 After=docker.service network-online.target
 [Service]
+EnvironmentFile=/etc/commons/backup.env
 Type=oneshot
 ExecStart=/bin/bash /srv/apps/projects/commons/operations/backup-homelab.sh
 UMask=0077

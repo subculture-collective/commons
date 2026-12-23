@@ -1,5 +1,5 @@
 [Unit]
-Description=Restrict Commons backend ingress to the Almaz edge
+Description=Restrict Commons backend ingress to the edge server
 Requires=docker.service
 After=docker.service
 PartOf=docker.service
